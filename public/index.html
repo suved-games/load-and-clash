@@ -32,7 +32,7 @@
       <div class="hero">
         <h1 class="hero-title"><img class="hero-logo" src="/img/logo.png" alt="Hex Men" width="480" height="584"></h1>
         <div class="hero-copy">
-          <p class="lead">Load to build your score. Each notch unlocks an attack, and its color shows the defense that answers it. You get 5 seconds to choose each round.</p>
+          <p class="lead">Load to build your score. Each notch unlocks an attack, and its color shows the defense that answers it. Each round has a 5-second timer to choose your move. In 1v1 the host can turn it off.</p>
           <div class="meter hero-meter" id="hero-meter" role="img" aria-label="A score meter from 1 to 12. Attacks unlock at 1, 2, 3, 4, 5, 7, 10 and 12."></div>
           <ul class="legend" aria-label="Defense colors">
             <li><i class="dot mag"></i>Mag</li>
@@ -60,6 +60,17 @@
               <label class="seg-opt"><input type="radio" name="mode" value="tournament"><span>Tournament</span></label>
             </div>
           </fieldset>
+
+          <div id="timer-options" class="team-options">
+            <fieldset class="seg-field">
+              <legend>Round timer</legend>
+              <div class="seg">
+                <label class="seg-opt"><input type="radio" name="timer" value="on" checked><span>Timer (5 seconds)</span></label>
+                <label class="seg-opt"><input type="radio" name="timer" value="off"><span>No timer</span></label>
+              </div>
+              <p class="hint" id="timer-hint">Each player gets 5 seconds to choose a move every round. If you have not locked in by then, Load is played for you.</p>
+            </fieldset>
+          </div>
 
           <div id="team-options" class="team-options" hidden>
             <fieldset class="seg-field">
@@ -129,6 +140,8 @@
           <button id="btn-copy" class="secondary" type="button">Copy link</button>
         </div>
       </div>
+
+      <p id="room-timer" class="hint"></p>
 
       <ul class="players" aria-label="Players">
         <li class="player" id="pl-host">

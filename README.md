@@ -1,6 +1,6 @@
 # Hex Men
 
-An online duel game for friends. Both players pick a move in secret each round, build up their score with **Load**, unlock stronger attacks, and try to pick the defense that stops their opponent's attack. Each round has a 5-second timer. Play a **1v1**, a **Team vs Team** battle (2v2, 3v3 or 4v4), or a 4 or 8 player **Tournament** with a random bracket.
+An online duel game for friends. Both players pick a move in secret each round, build up their score with **Load**, unlock stronger attacks, and try to pick the defense that stops their opponent's attack. Each round has a 5-second timer to choose your move (in 1v1 the host can turn it off). Play a **1v1**, a **Team vs Team** battle (2v2, 3v3 or 4v4), or a 4 or 8 player **Tournament** with a random bracket.
 
 The game was called "Load & Clash" before. Your GitHub repository and Render service can keep their old names, because nothing in the game depends on them. Note that renaming a Render service in **Settings** only changes its name in the dashboard. Its `.onrender.com` address is fixed when the service is created. To get `hex-men.onrender.com`, see "Getting a new web address" below.
 
@@ -126,7 +126,9 @@ Details worth knowing: leaving a tournament forfeits your current or next match 
 
 ### Timer
 
-- Each round lasts 5 seconds. A player who has not locked in when time runs out plays **Load**.
+- The host of a **1v1** room chooses **Timer (5 seconds)** or **No timer** when creating the room. The waiting room shows the choice to both players, and it stays the same for rematches. Team and tournament games always use the timer.
+- With the timer, each round lasts 5 seconds, the time to choose a move. A player who has not locked in when time runs out plays **Load**.
+- With **No timer**, a round waits until both players have locked in, however long that takes.
 - The timer only runs while both players are connected. If someone's connection drops, it pauses, and it restarts with a full 5 seconds when they are back.
 - The timer lives on the server, so changing the clock on a phone does not help anyone.
 

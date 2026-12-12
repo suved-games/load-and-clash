@@ -374,12 +374,15 @@ function createBody() {
   } else if (body.mode === 'tournament') {
     body.size = tournamentSize();
     body.bestOf = tournamentBestOf();
+  } else {
+    body.timer = timerOn();
   }
   saveCreateChoices(body);
   return body;
 }
 
 const selectedMode = () => document.querySelector('input[name="mode"]:checked').value;
+const timerOn = () => document.querySelector('input[name="timer"]:checked').value === 'on';
 const tournamentSize = () => Number(document.querySelector('input[name="tsize"]:checked').value);
 const tournamentBestOf = () => Number(document.querySelector('input[name="bestof"]:checked').value);
 
@@ -396,7 +399,7 @@ function stepTarget(delta) {
   const { minTarget, maxTarget } = rules.team;
   const next = Math.min(maxTarget, Math.max(minTarget, readTarget() + delta));
   $('#target').value = String(next);
-  saveCreateChoices({ mode: selectedMode(), size: Number(document.querySelector('input[name="size"]:checked').value), target: next, tsize: tournamentSize(), bestOf: tournamentBestOf() });
+  saveCreateChoices({ mode: selectedMode(), size: Number(document.querySelector('input[name="size"]:checked').value), target: next, tsize: tournamentSize(), bestOf: tournamentBestOf(), timer: timerOn() });
 }
 
 function saveCreateChoices(choices) {
@@ -404,7 +407,7 @@ function saveCreateChoices(choices) {
     const saved = JSON.parse(localStorage.getItem(MODE_KEY) || 'null') || {};
     // Keep what was chosen for the other modes, so switching back finds it again.
     const next = { ...saved, mode: choices.mode };
-    for (const key of ['size', 'target', 'tsize', 'bestOf']) if (choices[key] !== undefined) next[key] = choices[key];
+    for (const key of ['size', 'target', 'tsize', 'bestOf', 'timer']) if (choices[key] !== undefined) next[key] = choices[key];
     localStorage.setItem(MODE_KEY, JSON.stringify(next));
   } catch {
     /* ignore */
@@ -418,6 +421,7 @@ function restoreCreateChoices() {
     if (saved.mode === 'team' || saved.mode === 'tournament') document.querySelector(`input[name="mode"][value="${saved.mode}"]`).checked = true;
     if ([4, 8].includes(saved.tsize)) document.querySelector(`input[name="tsize"][value="${saved.tsize}"]`).checked = true;
     if ([3, 5].includes(saved.bestOf)) document.querySelector(`input[name="bestof"][value="${saved.bestOf}"]`).checked = true;
+    if (saved.timer === true || saved.timer === false) document.querySelector(`input[name="timer"][value="${saved.timer ? 'on' : 'off'}"]`).checked = true;
     if ([2, 3, 4].includes(saved.size)) document.querySelector(`input[name="size"][value="${saved.size}"]`).checked = true;
     const { minTarget, maxTarget } = rules.team;
     if (Number.isInteger(saved.target) && saved.target >= minTarget && saved.target <= maxTarget) $('#target').value = String(saved.target);
@@ -431,6 +435,10 @@ function syncCreateForm() {
   const mode = selectedMode();
   $('#team-options').hidden = mode !== 'team';
   $('#tournament-options').hidden = mode !== 'tournament';
+  $('#timer-options').hidden = mode !== '1v1';
+  $('#timer-hint').textContent = timerOn()
+    ? 'Each player gets 5 seconds to choose a move every round. If you have not locked in by then, Load is played for you.'
+    : 'No time limit. Players can take as long as they like to choose a move.';
   $('#bestof-hint').textContent = `Win ${(tournamentBestOf() + 1) / 2} duels to win a match. A duel is one full game.`;
   const hints = {
     team: 'You will get a link to send to your friends. Everyone joins, picks a team and gets ready.',
@@ -573,7 +581,7 @@ function playHeroMeter() {
 
 function updateTimer() {
   const box = $('#timer');
-  if (!state || state.status !== 'playing' || !state.opponent.joined || $('#view-game').hidden) {
+  if (!state || state.status !== 'playing' || state.timed === false || !state.opponent.joined || $('#view-game').hidden) {
     box.hidden = true;
     return;
   }
@@ -1177,6 +1185,9 @@ function renderRoom(s) {
     hint = `Press Ready when you are set. ${hostName} starts the match.`;
   }
   $('#room-hint').textContent = hint;
+  $('#room-timer').textContent = s.timed === false
+    ? 'No timer. Take as long as you like to choose your move.'
+    : `Timer: ${Math.round(s.roundMs / 1000)} seconds to choose your move each round. If you have not locked in by then, Load is played for you.`;
 }
 
 /** Team games: the team lobby, order screen, match lobby and end screen. */
@@ -1268,7 +1279,7 @@ function renderRules() {
     list(
       'The host creates a room and sends the link. In a 1v1 room the guest joins, presses Ready, and the host starts the match.',
       'Both players start at 0 and pick a move each round. Moves stay hidden until both players have locked in.',
-      'You have 5 seconds each round. If you have not locked in when time runs out, Load is played for you.',
+      'In a 1v1 room the host picks Timer (5 seconds) or No timer. With the timer, you have 5 seconds each round to choose your move, and if you have not locked in when time runs out, Load is played for you. With No timer, you can take as long as you like. Team and tournament games always use the 5-second timer.',
       'Press Defence or Attack to open a wheel of moves. Click or tap a move to pick it, then press Lock in. Double-click or double-tap a move to lock it in at once.',
       'Load adds 1 point to your score. If the other player uses Rebound in the same round, Load adds 2 points instead.',
       "You can defend at any time. If you are attacked and use a matching defense, the attacker loses points equal to the attack's number.",
@@ -1416,10 +1427,10 @@ function onKeyDown(event) {
 
 function wireEvents() {
   $('#btn-create').addEventListener('click', createRoom);
-  for (const radio of $$('input[name="mode"], input[name="size"], input[name="tsize"], input[name="bestof"]')) {
+  for (const radio of $$('input[name="mode"], input[name="size"], input[name="tsize"], input[name="bestof"], input[name="timer"]')) {
     radio.addEventListener('change', () => {
       syncCreateForm();
-      saveCreateChoices({ mode: selectedMode(), size: Number(document.querySelector('input[name="size"]:checked').value), target: readTarget(), tsize: tournamentSize(), bestOf: tournamentBestOf() });
+      saveCreateChoices({ mode: selectedMode(), size: Number(document.querySelector('input[name="size"]:checked').value), target: readTarget(), tsize: tournamentSize(), bestOf: tournamentBestOf(), timer: timerOn() });
     });
   }
   $('#target-down').addEventListener('click', () => stepTarget(-1));

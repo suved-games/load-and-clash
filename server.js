@@ -12,6 +12,8 @@
 // Round timer: each round lasts ROUND_MS (5 seconds). A player who has not
 // locked in when it runs out plays Load. The timer only runs while both
 // players are connected, so a dropped connection never costs anyone a game.
+// The host of a one-on-one room can switch the timer off ("No timer"); then a
+// player can take as long as they like to choose a move.
 //
 // Three kinds of room share this server. A one-on-one room (the code below)
 // has a host and one guest. A team room (rules in src/team.js) holds 4, 6 or 8
@@ -106,12 +108,13 @@ function newCode() {
   throw new Error('Could not allocate a room code');
 }
 
-function createRoom(hostName) {
+function createRoom(hostName, timed = true) {
   const code = newCode();
   const host = makePlayer(hostName);
   const room = {
     mode: '1v1',
     code,
+    timed, // false = "No timer": players can take as long as they like to choose a move
     lastActive: Date.now(),
     players: [host, null],
     // waiting  = the host is alone in the waiting room
@@ -221,8 +224,9 @@ function viewFor(room, seat) {
     code: room.code,
     version: room.version,
     serverNow: now,
-    roundMs: ROUND_MS,
-    deadline: playing ? room.deadline : null,
+    timed: room.timed,
+    roundMs: room.timed ? ROUND_MS : null,
+    deadline: playing && room.timed ? room.deadline : null,
     status: room.status,
     round: room.round,
     result: !room.result ? null : room.result.winner === seat ? 'win' : 'lose',
@@ -302,7 +306,7 @@ function settleRound(room, timedOut = [false, false]) {
     room.result = { winner: outcome.winner };
   } else {
     room.round += 1;
-    if (bothConnected(room)) room.deadline = Date.now() + ROUND_MS;
+    if (room.timed && bothConnected(room)) room.deadline = Date.now() + ROUND_MS;
   }
 }
 
@@ -331,7 +335,7 @@ function updateRoom(room, now = Date.now()) {
     if (!both && room.deadline !== null) {
       room.deadline = null; // pause while someone is offline
       changed = true;
-    } else if (both && room.deadline === null) {
+    } else if (both && room.timed && room.deadline === null) {
       room.deadline = now + ROUND_MS;
       changed = true;
     } else if (room.deadline !== null && now >= room.deadline) {
@@ -491,8 +495,11 @@ async function handleApi(req, res, url) {
       const { room, player } = createTournamentRoomWithHost(cleanName(body.name, 'Player 1'), body.size, body.bestOf);
       return json(res, 201, { code: room.code, token: player.token, mode: 'tournament', id: player.id });
     }
-    const { room, player } = createRoom(cleanName(body.name, 'Player 1'));
-    return json(res, 201, { code: room.code, token: player.token, seat: 0, mode: '1v1' });
+    if (body.timer !== undefined && typeof body.timer !== 'boolean') {
+      throw new HttpError(400, 'Choose Timer or No timer.');
+    }
+    const { room, player } = createRoom(cleanName(body.name, 'Player 1'), body.timer !== false);
+    return json(res, 201, { code: room.code, token: player.token, seat: 0, mode: '1v1', timed: room.timed });
   }
 
   const match = pathname.match(
@@ -515,6 +522,7 @@ async function handleApi(req, res, url) {
     return json(res, 200, {
       code: room.code,
       mode: '1v1',
+      timed: room.timed,
       status: room.status,
       full: Boolean(room.players[1]),
       seated: token ? seatOf(room, token) !== -1 : undefined,

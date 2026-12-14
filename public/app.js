@@ -1319,7 +1319,7 @@ function renderRules() {
     ),
     h('h3', { text: 'Music' }),
     list(
-      'The theme plays on a loop. It starts at 80% on your first tap or key press, because browsers block sound until then.',
+      'The theme plays on a loop. It starts at 60% on your first tap or key press, because browsers block sound until then.',
       'Tap the speaker icon in the top right corner to change the volume with the slider, from 0% (mute) to 100% (full).',
     ),
     h('h3', { text: 'Keyboard' }),

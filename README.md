@@ -151,13 +151,13 @@ To change any rule, edit `src/engine.js`. It is a set of pure functions, and bot
 
 ## Background music
 
-The Hex Men theme (`public/music/hex-men.wav`, about 7.8 seconds) plays on a loop on every page. The code is in `public/music.js`.
+The Hex Men theme (`public/music/hex-men.mp3`, about 2 minutes 17 seconds) plays on a loop on every page. The code is in `public/music.js`.
 
 - **It starts on the first tap, click or key press.** Browsers (Chrome, Safari, Firefox) do not allow a page to make sound before the visitor has touched it, so a site cannot start music the instant it opens. If a browser does allow it, the music starts at once.
-- **It always starts at 80%.** The speaker icon in the top right corner opens a small window with a slider from 0% (mute) to 100% (full). A change lasts for the rest of that visit (reloads and the guide page included). A new visit starts at 80% again.
+- **It always starts at 60%.** The speaker icon in the top right corner opens a small window with a slider from 0% (mute) to 100% (full). A change lasts for the rest of that visit (reloads and the guide page included). A new visit starts at 60% again.
 - **The song keeps its place** when someone opens the guide page, so it does not restart.
-- It uses the Web Audio API, which loops without a gap and makes the slider work on iPhones and iPads too (a normal audio tag ignores the volume there).
-- **To use another song,** replace `public/music/hex-men.wav` with a file of the same name, or change `SRC` at the top of `public/music.js`. MP3 and WAV both work. Keep it short, because every visitor downloads it (the current file is 1.3 MB).
+- It uses the Web Audio API, which loops smoothly and makes the slider work on iPhones and iPads too (a normal audio tag ignores the volume there).
+- **To use another song,** replace `public/music/hex-men.mp3` with a file of the same name, or change `SRC` at the top of `public/music.js`. MP3 and WAV both work. Keep the file small, because every visitor downloads all of it before the music can start (the current file is 4.7 MB, so on a slow phone connection the very first start can take a few seconds).
 - **To change the starting volume,** change `START_VOLUME` at the top of `public/music.js`.
 
 ## Project layout
@@ -174,7 +174,7 @@ public/team-ui.js      the Team vs Team screens
 public/tournament-ui.js the Tournament screens (lobby, bracket, match lobby, winner)
 public/ui-bits.js      small pieces shared by the team and tournament screens
 public/music.js        the background music and the volume icon in the top right corner
-public/music/          hex-men.wav, the song
+public/music/          hex-men.mp3, the song
 public/dom.js          small helpers and the move pictures list
 public/style.css       all the styling (white theme)
 public/guide.html      the friends guide (also at /guide), with guide.css

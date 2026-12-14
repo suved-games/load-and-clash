@@ -779,6 +779,8 @@ const TYPES = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
   '.json': 'application/json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -823,7 +825,7 @@ function serveStatic(req, res, pathname) {
     res.writeHead(200, {
       'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Content-Length': stat.size,
-      'Cache-Control': rel.startsWith('/img/') ? 'public, max-age=3600' : 'no-cache',
+      'Cache-Control': rel.startsWith('/img/') || rel.startsWith('/music/') ? 'public, max-age=3600' : 'no-cache',
     });
     if (req.method === 'HEAD') {
       res.end();

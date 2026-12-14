@@ -149,6 +149,17 @@ Inside an open wheel the arrow keys move round it and pick the move, and Esc clo
 
 To change any rule, edit `src/engine.js`. It is a set of pure functions, and both the server and the browser take their rules from it (the browser loads them from `/api/rules`). The key binds (`KEYS` and `MENU_KEYS`) are at the top of `public/app.js`, the team rules (order, rotation, scoring) are in `src/team.js`, the tournament rules (bracket, stages, best of) are in `src/tournament.js`, and the timer length is `ROUND_MS` in `server.js` (default 5000).
 
+## Background music
+
+The Hex Men theme (`public/music/hex-men.wav`, about 7.8 seconds) plays on a loop on every page. The code is in `public/music.js`.
+
+- **It starts on the first tap, click or key press.** Browsers (Chrome, Safari, Firefox) do not allow a page to make sound before the visitor has touched it, so a site cannot start music the instant it opens. If a browser does allow it, the music starts at once.
+- **It always starts at 80%.** The speaker icon in the top right corner opens a small window with a slider from 0% (mute) to 100% (full). A change lasts for the rest of that visit (reloads and the guide page included). A new visit starts at 80% again.
+- **The song keeps its place** when someone opens the guide page, so it does not restart.
+- It uses the Web Audio API, which loops without a gap and makes the slider work on iPhones and iPads too (a normal audio tag ignores the volume there).
+- **To use another song,** replace `public/music/hex-men.wav` with a file of the same name, or change `SRC` at the top of `public/music.js`. MP3 and WAV both work. Keep it short, because every visitor downloads it (the current file is 1.3 MB).
+- **To change the starting volume,** change `START_VOLUME` at the top of `public/music.js`.
+
 ## Project layout
 
 ```
@@ -162,6 +173,8 @@ public/wheel.js        the Defence and Attack wheel menus
 public/team-ui.js      the Team vs Team screens
 public/tournament-ui.js the Tournament screens (lobby, bracket, match lobby, winner)
 public/ui-bits.js      small pieces shared by the team and tournament screens
+public/music.js        the background music and the volume icon in the top right corner
+public/music/          hex-men.wav, the song
 public/dom.js          small helpers and the move pictures list
 public/style.css       all the styling (white theme)
 public/guide.html      the friends guide (also at /guide), with guide.css

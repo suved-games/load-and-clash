@@ -1296,3 +1296,87 @@ details summary:hover { color: var(--text); }
   .ts-wins { font-size: 28px; }
   .ts-name { font-size: 15px; }
 }
+
+/* ---------------------------------------------------------------- music --- */
+/* The speaker icon in the top right corner and its volume window (music.js). */
+
+.music { position: fixed; top: 10px; right: 10px; z-index: 60; }
+
+.music-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.music-btn:hover { background: var(--surface); }
+.music-btn[aria-expanded="true"] { border-color: var(--text); }
+.music-btn svg { display: block; }
+.music-btn .x { display: none; }
+.music-btn[data-level="0"] .w1,
+.music-btn[data-level="0"] .w2 { display: none; }
+.music-btn[data-level="0"] .x { display: inline; }
+.music-btn[data-level="1"] .w2 { display: none; }
+
+.music-panel {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  display: grid;
+  gap: 10px;
+  width: min(280px, calc(100vw - 20px));
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+}
+.music-panel[hidden],
+.music-note[hidden] { display: none; }
+.music-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 700; }
+.music-value { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.music-scale { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+.music-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+.music-slider {
+  --fill: 80%;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+}
+.music-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--text) var(--fill), var(--surface-2) var(--fill));
+}
+.music-slider::-moz-range-track { height: 8px; border-radius: 999px; background: var(--surface-2); }
+.music-slider::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--text); }
+.music-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.music-slider::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid var(--text); border-radius: 50%; background: var(--bg); }
+.music-slider:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+
+/* The icon sits in the corner of the window, so the page header leaves room for it. */
+@media (max-width: 1300px) { .top { padding-right: 52px; } }
+/* On a narrow phone the room code and Leave drop under the logo instead of running under the icon. */
+.top { flex-wrap: wrap; row-gap: 10px; }
+.roomtag { margin-left: auto; }
+@media print { .music { display: none; } }

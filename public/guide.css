@@ -92,3 +92,6 @@
 .guide .plain .rule-name { font-weight: 700; vertical-align: middle; }
 .guide .plain .rule-name .rule-art { width: 28px; height: 28px; }
 .guide .rule-art { object-fit: contain; }
+
+/* Room for the music icon in the top right corner. */
+@media (max-width: 800px) { .guide-head { padding-right: 48px; } }

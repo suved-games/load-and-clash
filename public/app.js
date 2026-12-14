@@ -1317,6 +1317,11 @@ function renderRules() {
       'After every round of matches the bracket screen shows the results, and the players who are up next press Ready.',
       'Leaving counts as a loss for your current match, and your opponent moves on. The last player left wins. At the end, everyone sees the winner and can play again.',
     ),
+    h('h3', { text: 'Music' }),
+    list(
+      'The theme plays on a loop. It starts at 80% on your first tap or key press, because browsers block sound until then.',
+      'Tap the speaker icon in the top right corner to change the volume with the slider, from 0% (mute) to 100% (full).',
+    ),
     h('h3', { text: 'Keyboard' }),
     list(
       'Load: L',

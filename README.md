@@ -151,13 +151,13 @@ To change any rule, edit `src/engine.js`. It is a set of pure functions, and bot
 
 ## Background music
 
-The Hex Men theme (`public/music/hex-men.mp3`, about 2 minutes 17 seconds) plays on a loop on every page. The code is in `public/music.js`.
+The Hex Men theme (`public/music/hex-men.mp3`, about 2 minutes 32 seconds) plays on a loop on every page. The code is in `public/music.js`.
 
 - **It starts on the first tap, click or key press.** Browsers (Chrome, Safari, Firefox) do not allow a page to make sound before the visitor has touched it, so a site cannot start music the instant it opens. If a browser does allow it, the music starts at once.
-- **It always starts at 60%.** The speaker icon in the top right corner opens a small window with a slider from 0% (mute) to 100% (full). A change lasts for the rest of that visit (reloads and the guide page included). A new visit starts at 60% again.
+- **It always starts at 50%.** The speaker icon in the top right corner opens a small window with a slider from 0% (mute) to 100% (full). A change lasts for the rest of that visit (reloads and the guide page included). A new visit starts at 50% again.
 - **The song keeps its place** when someone opens the guide page, so it does not restart.
 - It uses the Web Audio API, which loops smoothly and makes the slider work on iPhones and iPads too (a normal audio tag ignores the volume there).
-- **To use another song,** replace `public/music/hex-men.mp3` with a file of the same name, or change `SRC` at the top of `public/music.js`. MP3 and WAV both work. Keep the file small, because every visitor downloads all of it before the music can start (the current file is 4.7 MB, so on a slow phone connection the very first start can take a few seconds).
+- **To use another song,** replace `public/music/hex-men.mp3` with a file of the same name, or change `SRC` at the top of `public/music.js`. MP3 and WAV both work. Keep the file small, because every visitor downloads all of it before the music can start (the current file is 5.8 MB, so on a slow phone connection the very first start can take a few seconds).
 - **To change the starting volume,** change `START_VOLUME` at the top of `public/music.js`.
 
 ## Project layout

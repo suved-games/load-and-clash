@@ -8,14 +8,14 @@
 //    allows it sooner, it starts at once.
 //  - The music is played with the Web Audio API. That loops without a gap, and
 //    it is the only way the volume slider works on iPhones and iPads.
-//  - It always starts at 60%. Changes to the volume are kept for the rest of
+//  - It always starts at 50%. Changes to the volume are kept for the rest of
 //    the visit (including the guide page), and the position in the song is kept
 //    too, so opening the guide does not restart it.
 
 import { h, s } from './dom.js';
 
 const SRC = '/music/hex-men.mp3';
-const START_VOLUME = 60; // percent
+const START_VOLUME = 50; // percent
 const VOLUME_KEY = 'hexmen-music-volume';
 const POSITION_KEY = 'hexmen-music-position';
 
@@ -123,7 +123,7 @@ function setUpAudio() {
     return false;
   }
   gain = ctx.createGain();
-  gain.gain.value = volume / 100; // the music always starts at the chosen volume (60% on a new visit)
+  gain.gain.value = volume / 100; // the music always starts at the chosen volume (50% on a new visit)
   gain.connect(ctx.destination);
 
   ctx.addEventListener('statechange', () => {
